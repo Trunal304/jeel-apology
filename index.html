@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21131e">
+<title>For Jeelu ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg:#21131e;
+  --pink:#e8a9bd;
+  --cream:#f9eee8;
+  --muted:#c7aab7;
+  --gold:#d9b58b;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+button {font:inherit;cursor:pointer}
+section {
+  padding:100px 22px;
+  max-width:1000px;
+  margin:auto;
+}
+h1,h2,h3,p {margin-top:0}
+h1,h2,h3,.serif {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+}
+h2 {
+  font-size:clamp(42px,8vw,68px);
+  text-align:center;
+  color:#f3cbd9;
+  margin-bottom:18px;
+}
+.subtitle {
+  text-align:center;
+  color:var(--muted);
+  line-height:1.8;
+  max-width:570px;
+  margin:0 auto 45px;
+}
+.eyebrow {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:10px;
+  text-align:center;
+}
+#intro {
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px 20px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%,#63364d 0%,#321d2c 40%,#21131e 78%);
+}
+.intro-content {max-width:650px;position:relative;z-index:2}
+.intro-content h1 {
+  font-size:clamp(65px,13vw,110px);
+  line-height:.95;
+  color:#f8dce5;
+  margin:30px 0;
+}
+.intro-content p {
+  color:#e6c4d0;
+  line-height:1.9;
+}
+.heart {
+  color:#f1b6cb;
+  font-size:35px;
+  animation:beat 1.5s infinite;
+}
+@keyframes beat {
+  50% {transform:scale(1.25)}
+}
+.open-btn {
+  border:1px solid #d9a9bd;
+  background:transparent;
+  color:#f8dce5;
+  padding:15px 30px;
+  border-radius:40px;
+  margin-top:24px;
+  transition:.3s;
+}
+.open-btn:hover {
+  background:#f0c1d3;
+  color:#281823;
+  transform:translateY(-3px);
+}
+.floating {
+  position:absolute;
+  color:#eeb9ca;
+  opacity:.4;
+  animation:float 9s linear infinite;
+  pointer-events:none;
+}
+@keyframes float {
+  0% {transform:translateY(100vh) rotate(0);opacity:0}
+  20% {opacity:.5}
+  100% {transform:translateY(-15vh) rotate(180deg);opacity:0}
+}
+.hidden {display:none!important}
+.reveal {animation:reveal 1s ease both}
+@keyframes reveal {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.letter {
+  max-width:740px;
+  margin:auto;
+  padding:clamp(25px,6vw,55px);
+  background:#f7e9e1;
+  color:#49313b;
+  border-radius:5px;
+  box-shadow:0 25px 70px #0005;
+  position:relative;
+}
+.letter:before {
+  content:'';
+  position:absolute;
+  inset:10px;
+  border:1px solid #c9a9a0;
+  pointer-events:none;
+}
+.letter h3 {
+  text-align:center;
+  font-size:37px;
+  color:#875369;
+}
+.letter p {
+  font-size:15px;
+  line-height:2;
+  position:relative;
+  z-index:1;
+}
+.letter .sign {
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  color:#875369;
+  font-style:italic;
+  text-align:right;
+  margin-top:35px;
+}
+.story-card {
+  max-width:760px;
+  margin:auto;
+  padding:clamp(25px,6vw,55px);
+  border:1px solid #785064;
+  background:linear-gradient(145deg,#392334,#291b27);
+  border-radius:18px;
+  box-shadow:0 20px 50px #0003;
+}
+.story-card p {
+  color:#ead7df;
+  line-height:2;
+  font-size:15px;
+  margin-bottom:20px;
+}
+.story-card .highlight {
+  color:#f1b8cc;
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  font-style:italic;
+  text-align:center;
+  margin:35px 0;
+}
+.quote {
+  text-align:center;
+  padding:55px 15px;
+  color:#f1cad8;
+}
+.quote p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,7vw,52px);
+  font-style:italic;
+}
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.photo {
+  background:#f5e7e0;
+  padding:9px 9px 35px;
+  border-radius:4px;
+  transform:rotate(var(--rotation));
+  transition:.35s;
+  cursor:pointer;
+  box-shadow:0 12px 30px #0005;
+}
+.photo:hover {
+  transform:rotate(0) translateY(-7px);
+}
+.photo img {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  display:block;
+  background:#e6d0d2;
+}
+.photo span {
+  display:block;
+  text-align:center;
+  color:#644657;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  margin-top:8px;
+}
+.photo:nth-child(3n) {--rotation:1.5deg}
+.photo:nth-child(3n+1) {--rotation:-1.5deg}
+.photo:nth-child(3n+2) {--rotation:.5deg}
+#viewer {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#100a10ed;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#viewer.show {display:flex}
+#viewer img {
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+}
+#viewer button {
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:transparent;
+  color:white;
+  border:0;
+  font-size:35px;
+}
+.final-box {
+  text-align:center;
+  padding:70px 20px;
+  background:radial-gradient(ellipse,#60344a,#21131e 70%);
+  border-radius:20px;
+}
+.final-box h2 {font-size:clamp(55px,11vw,90px)}
+.final-box p {
+  color:#e8cbd6;
+  line-height:2;
+  max-width:550px;
+  margin:20px auto;
+}
+footer {
+  text-align:center;
+  padding:35px 15px;
+  color:#ad8c9b;
+  font-size:12px;
+}
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:14px 8px;
+  background:#21131eea;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #ffffff12;
+}
+nav a {
+  color:#eacbd7;
+  text-decoration:none;
+  font-size:11px;
+}
+nav a:hover {color:white}
+@media(min-width:700px) {
+  .gallery {grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+  .photo:nth-child(3n) {--rotation:1.5deg}
+}
+@media(max-width:430px) {
+  nav {gap:13px}
+  nav a {font-size:10px}
+  section {padding:75px 17px}
+  .gallery {gap:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <div class="intro-content">
+    <div class="eyebrow">A little world made just for you</div>
+    <div class="heart">♡</div>
+    <h1>Hey,<br>Jeelu.</h1>
+    <p>There are things I couldn't say properly.<br>
+    Things I wish you could understand.<br>
+    So I made this little place for you.</p>
+    <button class="open-btn" onclick="openWebsite()">
+      Open your little surprise ♡
+    </button>
+    <p style="font-size:11px;margin-top:30px">Made with love, by Trunal.</p>
+  </div>
+</div>
+
+<div id="website" class="hidden">
+
+<nav>
+  <a href="#apology">My apology</a>
+  <a href="#hurt">My feelings</a>
+  <a href="#memories">Memories</a>
+  <a href="#ending">For you</a>
+</nav>
+
+<section id="apology">
+  <div class="eyebrow">Chapter one · From my heart</div>
+  <h2>I'm sorry, Jeelu.</h2>
+  <p class="subtitle">Some words deserve more than a simple message.</p>
+
+  <div class="letter">
+    <h3>My dearest Jeelu,</h3>
+    <p>First of all, I'm genuinely sorry for the things I said and the ways I hurt you.</p>
+    <p>I know that sometimes my emotions take over. Sometimes I say things without thinking about how deeply they might affect you. I know that loving someone doesn't give me the right to hurt them, and I never want you to feel that you have to carry the weight of my emotions.</p>
+    <p>There are so many things I wish I could explain properly. Sometimes I don't even understand how to put my feelings into words. But that doesn't mean I don't care.</p>
+    <p>You mean so much to me, Jeelu. You're not just someone I talk to every day. You're someone whose presence makes a difference in my life.</p>
+    <p>I don't expect one letter or one website to fix everything. I just want you to know that I'm thinking about my actions, my words and the things I need to improve.</p>
+    <p>I want to learn to communicate better, listen better and love you without letting my fears turn into arguments.</p>
+    <p class="sign">Always yours,<br>Trunal ♡</p>
+  </div>
+</section>
+
+<section id="hurt">
+  <div class="eyebrow">Chapter two · Things I couldn't say</div>
+  <h2>The things that hurt me...</h2>
+  <p class="subtitle">I don't want to hide my feelings anymore. I want you to understand them.</p>
+
+  <div class="story-card">
+    <p>Jeelu, there's something I've been keeping inside me, and I don't think I've ever explained it properly.</p>
+
+    <p>Honestly, I have been hurt so many times, especially when it comes to my trust in you.</p>
+
+    <p>Every time I saw you with Mayank, something inside me broke a little more. Your Kedarnath pictures, your Navratri pictures, your Diwali pictures, and especially your pre-wedding photos... I can't explain what went through my heart when I saw all of those things.</p>
+
+    <p>It wasn't just about seeing pictures. It was about what those pictures meant to me, what they made me feel, and everything I started questioning afterwards.</p>
+
+    <p>I felt like my trust was being broken all over again.</p>
+
+    <p>And the most painful part is that this wasn't the first time. It had happened before too. Yet I stayed. I kept suffering, kept watching, kept overthinking, and kept trying to convince myself that things would somehow become okay.</p>
+
+    <p>Even though I loved you, I continued seeing you being so comfortable with him. I kept wondering why you shared that kind of comfort with him, why you seemed so close to him, and whether there were feelings for him too.</p>
+
+    <p>Sometimes, I genuinely felt that you loved him too, or that there was a part of your heart that I could never understand.</p>
+
+    <div class="highlight">And that thought absolutely destroyed me.</div>
+
+    <p>Do you know what hurts the most? Even after feeling all of this, I still loved you. I still wanted us. I still wanted to believe in you. I still wanted to trust you like I did before.</p>
+
+    <p>But every time something like this happened, rebuilding that trust became harder.</p>
+
+    <p>I don't want to pretend that I'm okay with everything. I'm not.</p>
+
+    <p>I'm hurt, Jeelu. I'm disappointed. I'm insecure. I'm scared of being replaced, and I'm scared that the person I love so deeply might not understand how much all of this has affected me.</p>
+
+    <p>Maybe I haven't expressed my pain properly. Maybe sometimes it came out as anger, arguments, questions or words that hurt you. I'm genuinely sorry for the ways I expressed it wrongly.</p>
+
+    <p>But please don't mistake my silence or my decision to stay for a sign that nothing hurt me.</p>
+
+    <div class="highlight">I'm sorry, but all of this has shattered my heart.</div>
+
+    <p>I never wanted to feel like I had to compete with someone else for a place in your life. I never wanted to question the trust between us.</p>
+
+    <p>I just wanted to love you, feel loved by you, and feel secure that what we shared was something special.</p>
+
+    <p>I still love you, Jeelu. And I wish you could understand just how much it hurt to keep loving someone while feeling this broken inside.</p>
+  </div>
+</section>
+
+<div class="quote">
+  <p>"I stayed, I loved, I trusted...<br>but I was hurting too."</p>
+</div>
+
+<section id="memories">
+  <div class="eyebrow">Chapter three · Our little world</div>
+  <h2>Our memories.</h2>
+  <p class="subtitle">Ten little pieces of time. Every photograph holds a memory that means something to me. Tap any photo to see it bigger.</p>
+
+  <div class="gallery" id="gallery"></div>
+  <p style="text-align:center;color:#c7aab7;font-size:12px;margin-top:25px">
+    Every picture has a story. ♡
+  </p>
+</section>
+
+<section id="ending">
+  <div class="final-box">
+    <div class="heart">♡</div>
+    <div class="eyebrow">One last thing</div>
+    <h2>Jeelu...</h2>
+    <p>I don't know exactly what tomorrow holds for us. I don't know how long it will take to heal the things that hurt us.</p>
+    <p>But I know that what I feel for you is real. I want to become someone who makes you feel heard, respected, valued and loved.</p>
+    <p>I don't expect you to forget everything just because I made this website. I only hope you understand why I made it.</p>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#f4c7d8;font-style:italic">
+      I love you, Jeelu. ❤️
+    </p>
+    <p style="font-size:13px">With love,<br>Trunal.</p>
+    <button class="open-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      Read it again ♡
+    </button>
+  </div>
+</section>
+
+<footer>
+  A little website, made with a lot of feelings.<br>
+  For Jeelu, from Trunal. ♡
+</footer>
+
+</div>
+
+<div id="viewer" onclick="closePhoto()">
+  <button aria-label="Close photo" onclick="closePhoto()">×</button>
+  <img id="largePhoto" src="" alt="Our memory">
+</div>
+
+<script>
+function openWebsite() {
+  document.getElementById('intro').style.display='none';
+  const site=document.getElementById('website');
+  site.classList.remove('hidden');
+  site.classList.add('reveal');
+  window.scrollTo(0,0);
+}
+
+const gallery=document.getElementById('gallery');
+
+for(let i=1;i<=10;i++) {
+  const card=document.createElement('div');
+  card.className='photo';
+  card.innerHTML=`
+    <img src="photos/photo${i}.jpg"
+         alt="Memory ${i}"
+         loading="lazy"
+         onerror="this.onerror=null;this.src='photos/photo${i}.jpeg';">
+    <span>Memory no. ${i} ♡</span>
+  `;
+  card.onclick=()=>{
+    const img=card.querySelector('img');
+    document.getElementById('largePhoto').src=img.src;
+    document.getElementById('viewer').classList.add('show');
+  };
+  gallery.appendChild(card);
+}
+
+function closePhoto() {
+  document.getElementById('viewer').classList.remove('show');
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closePhoto();
+});
+
+for(let i=0;i<14;i++) {
+  const heart=document.createElement('div');
+  heart.className='floating';
+  heart.textContent=Math.random()>.5?'♡':'✧';
+  heart.style.left=Math.random()*100+'%';
+  heart.style.animationDelay=Math.random()*9+'s';
+  heart.style.animationDuration=(7+Math.random()*8)+'s';
+  heart.style.fontSize=(13+Math.random()*19)+'px';
+  document.getElementById('intro').appendChild(heart);
+}
+</script>
+</body>
+</html>
